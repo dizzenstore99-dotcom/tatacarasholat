@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Brosur: Tata Cara Sholat Khusyuk</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+    /* Reset dan dasar */
+    body {
+        font-family: 'Cairo', sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #e0f2f1 0%, #a5d6a7 100%);
+        color: #1b5e20;
+        line-height: 1.6;
+        overflow-x: hidden;
+        position: relative;
+        min-height: 100vh;
+    }
+
+    /* Pola Islami di background */
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        pointer-events: none;
+        background-image: radial-gradient(#388e3c33 1px, transparent 1px),
+                          radial-gradient(#388e3c33 1px, transparent 1px);
+        background-position: 0 0, 25px 25px;
+        background-size: 50px 50px;
+        animation: subtleMove 30s linear infinite;
+        z-index: 0;
+    }
+
+    @keyframes subtleMove {
+        from { background-position: 0 0, 25px 25px; }
+        to { background-position: 50px 50px, 75px 75px; }
+    }
+
+    header {
+        background: rgba(27,94,32, 0.9);
+        padding: 25px 20px;
+        text-align: center;
+        box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        overflow: hidden;
+    }
+
+    /* Animasi typing pada judul */
+    @keyframes typing {
+        from { width: 0 }
+        to { width: 100% }
+    }
+    @keyframes blinkCaret {
+        from, to { border-color: transparent }
+        50% { border-color: white }
+    }
+
+    header h1 {
+        font-size: 2.8em;
+        color: #a5d6a7;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        border-right: 3px solid white;
+        width: 0;
+        margin: 0 auto;
+        max-width: 16ch;
+        animation: typing 3.5s steps(16) forwards, blinkCaret 0.75s step-end infinite;
+        text-shadow: 2px 2px 8px #2e7d32cc;
+    }
+
+    nav {
+        margin-top: 15px;
+    }
+
+    nav a {
+        margin: 0 15px;
+        text-decoration: none;
+        color: #c8e6c9;
+        font-weight: 600;
+        font-size: 1.1em;
+        transition: color 0.3s, text-shadow 0.3s;
+        position: relative;
+    }
+    nav a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -6px;
+        left: 0;
+        background: #a5d6a7;
+        transition: width 0.3s;
+    }
+    nav a:hover,
+    nav a:focus {
+        color: #ffffff;
+        text-shadow: 0 0 6px #a5d6a7;
+    }
+    nav a:hover::after {
+        width: 100%;
+    }
+
+    .container {
+        max-width: 1100px;
+        background: rgba(255, 255, 255, 0.95);
+        margin: 30px auto 60px;
+        padding: 25px 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        position: relative;
+        z-index: 10;
+    }
+
+    .section {
+        margin-bottom: 50px;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+        border-radius: 15px;
+        padding: 25px 20px;
+        box-shadow: 0 6px 16px rgba(38,115,38,0.12);
+        background: #e8f5e9;
+        border: 1px solid #a5d6a7;
+    }
+    .section.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .section h2 {
+        font-size: 2.3em;
+        text-align: center;
+        color: #2e7d32;
+        margin-bottom: 25px;
+        position: relative;
+    }
+    .section h2::after {
+        content: "";
+        display: block;
+        width: 70px;
+        height: 3px;
+        margin: 10px auto 0;
+        background: linear-gradient(90deg, #4caf50, #81c784);
+        border-radius: 3px;
+        box-shadow: 0 2px 6px #81c784aa;
+    }
+
+    .intro {
+        font-size: 1.22em;
+        text-align: justify;
+        max-width: 700px;
+        margin: auto;
+        color: #1b5e20;
+        line-height: 1.55;
+    }
+
+    .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+    }
+
+    .step {
+        background: #e8f5e9;
+        border-radius: 12px;
+        padding: 18px;
+        text-align: center;
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+        cursor: pointer;
+        box-shadow: 0 5px 12px rgba(56,142,60, 0.18);
+        position: relative;
+        overflow: hidden;
+    }
+    /* Efek floating lembut */
+    .step:hover {
+        transform: translateY(-8px) scale(1.05);
+        box-shadow: 0 12px 30px rgba(56,142,60, 0.35);
+    }
+
+    .step img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 14px;
+        filter: drop-shadow(0 1px 2px #2e7d3280);
+        transition: filter 0.3s ease;
+    }
+    .step:hover img {
+        filter: drop-shadow(0 4px 8px #4caf5080);
+    }
+
+    .step h3 {
+        color: #2e7d32;
+        margin: 8px 0 12px;
+        font-weight: 700;
+        font-size: 1.3em;
+        user-select: none;
+        letter-spacing: 0.03em;
+    }
+
+    .step p {
+        color: #33691e;
+        font-size: 1.05em;
+        line-height: 1.4;
+        user-select: none;
+    }
+
+    .tips {
+        list-style: none;
+        padding: 0;
+        max-width: 750px;
+        margin: auto;
+    }
+    .tips li {
+        background: #dcedc8;
+        margin: 14px 0;
+        padding: 16px 22px;
+        border-left: 7px solid #81c784;
+        border-radius: 8px;
+        font-weight: 600;
+        color: #33691e;
+        box-shadow: 0 4px 12px #9ccc6580;
+        transition: background 0.4s, transform 0.3s;
+        position: relative;
+    }
+    /* Efek floating perlahan */
+    .tips li:hover {
+        background: #c5e1a5;
+        transform: translateX(10px);
+        box-shadow: 0 8px 20px #81c784cc;
+    }
+
+    .prayer {
+        text-align: center;
+        font-style: italic;
+        font-size: 1.18em;
+        max-width: 680px;
+        margin: auto;
+        color: #2e7d32;
+        line-height: 1.5;
+        user-select: none;
+    }
+
+    /* Footer */
+    footer {
+        background: rgba(27,94,32, 0.85);
+        color: #dcedc8;
+        text-align: center;
+        padding: 20px 15px;
+        font-size: 1em;
+        letter-spacing: 0.04em;
+        box-shadow: 0 -5px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .steps {
+            grid-template-columns: 1fr;
+        }
+        header h1 {
+            font-size: 2em;
+            border-right: none;
+            animation: none;
+            width: 100%;
+        }
+        nav a {
+            display: inline-block;
+            margin: 8px 12px;
+            font-size: 1em;
+        }
+    }
+
+    /* Islami glowing crescent moon with star top right */
+    .crescent {
+        position: fixed;
+        right: 24px;
+        top: 20px;
+        width: 70px;
+        height: 70px;
+        pointer-events: none;
+        z-index: 15;
+    }
+    .crescent svg {
+        width: 100%;
+        height: 100%;
+        animation: glowPulse 4s ease-in-out infinite alternate;
+        filter: drop-shadow(0 0 6px #a5d6a7cc);
+    }
+    @keyframes glowPulse {
+        0% { filter: drop-shadow(0 0 6px #a5d6a7cc); }
+        100% { filter: drop-shadow(0 0 18px #4caf50ff); }
+    }
+</style>
+</head>
+<body>
+
+<!-- Islami crescent moon & star SVG -->
+<div class="crescent" aria-hidden="true">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Simbol bulan sabit dan bintang">
+        <path fill="#4caf50" d="M35 2c3.7 0 7.1 1.44 9.53 3.77-1.7-0.5-3.5-0.77-5.38-0.77-10.49 0-19 8.52-19 19 0 3.19.91 6.16 2.48 8.66C16.66 31.68 14 26.28 14 20c0-9.94 8.06-18 18-18z"/>
+        <polygon fill="#a5d6a7" points="48 11 50 17 57 18 51 22 53 29 48 25 43 29 45 22 39 18 46 17" />
+    </svg>
+</div>
+
+<header>
+    <h1>🕌 Tata Cara Sholat Khusyuk</h1>
+    <nav role="navigation" aria-label="Navigasi konten">
+        <a href="#intro">Pendahuluan</a>
+        <a href="#steps">Langkah-Langkah</a>
+        <a href="#tips">Tips Khusyuk</a>
+        <a href="#closing">Penutup</a>
+    </nav>
+</header>
+
+<div class="container">
+    <section id="intro" class="section" tabindex="0">
+        <h2>Pendahuluan</h2>
+        <div class="intro">
+            <p>Sholat adalah tiang agama Islam. Melakukan sholat dengan khusyuk berarti melaksanakannya dengan hati yang hadir, pikiran yang fokus, dan badan yang tenang. Brosur ini memandu Anda melalui tata cara sholat standar, serta tips untuk mencapai khusyuk yang mendalam.</p>
+            <p><strong>Ingat:</strong> Sholat dimulai dengan niat yang ikhlas dan berakhir dengan salam.</p>
+        </div>
+    </section>
+
+    <section id="steps" class="section" tabindex="0">
+        <h2>Langkah-Langkah Sholat</h2>
+        <div class="steps">
+            <div class="step" tabindex="0" aria-label="Langkah 1: Niat">
+                <img src="https://via.placeholder.com/250x150?text=Niat" alt="Gambar Niat Sholat" loading="lazy" />
+                <h3>1. Niat</h3>
+                <p>Berdiri menghadap kiblat, angkat tangan, dan ucapkan niat dalam hati: "Ushalli fardhal subhi (atau sesuai waktu)...".</p>
+            </div>
+            <div class="step" tabindex="0" aria-label="Langkah 2: Takbiratul Ihram">
+                <img src="https://via.placeholder.com/250x150?text=Takbir" alt="Gambar Takbiratul Ihram" loading="lazy" />
+                <h3>2. Takbiratul Ihram</h3>
+                <p>Ucapkan "Allahu Akbar" sambil mengangkat tangan ke telinga, lalu letakkan tangan kanan di atas tangan kiri di dada.</p>
+            </div>
+            <div class="step" tabindex="0" aria-label="Langkah 3: Membaca Al-Fatihah">
+                <img src="https://via.placeholder.com/250x150?text=Al-Fatihah" alt="Gambar Membaca Al-Fatihah" loading="lazy" />
+                <h3>3. Membaca Al-Fatihah</h3>
+                <p>Baca surat Al-Fatihah dengan khusyuk, diikuti bacaan surat pendek lainnya.</p>
+            </div>
+            <div class="step" tabindex="0" aria-label="Langkah 4: Ruku">
+                <img src="https://via.placeholder.com/250x150?text=Ruku" alt="Gambar Ruku" loading="lazy" />
+                <h3>4. Ruku</h3>
+                <p>Bungkuk sambil mengucapkan "Allahu Akbar", tangan menyentuh lutut, dan bacakan tasbih ruku.</p>
+            </div>
+            <div class="step" tabindex="0" aria-label="Langkah 5: Iktidal">
+                <img src="https://via.placeholder.com/250x150?text=Iktidal" alt="Gambar Iktidal" loading="lazy" />
+                <h3>5. Iktidal</h3>
+                <p>Berdiri tegak sambil mengucapkan "Sami'allahu liman hamidah", lalu "Rabbana lakal hamdu".</p>
+            </div>
+            <div class="step" tabindex="0" aria-label="Langkah 6: Sujud">
+                <img src="https://via.placeholder.com/250x150?text=Sujud" alt="Gambar Sujud" loading="lazy" />
+                <h3>6. Sujud</h3>
+                <p>Sujud sambil mengucapkan "Allahu Akbar", dahi, hidung, tangan, lutut, dan jari kaki menyentuh tanah. Bacakan tasbih sujud.</p>
+            </div>
+            <div class="step" tabindex="0" aria-label="Langkah 7: Duduk di Antara Dua Sujud">
+                <img src="https://via.placeholder.com/250x150?text=Duduk" alt="Gambar Duduk di Antara Dua Sujud" loading="lazy" />
+                <h3>7. Duduk di Antara Dua Sujud</h3>
+                <p>Duduk sambil mengucapkan "Allahu Akbar", lalu bacakan doa duduk.</p>
+            </div>
+            <div class="step" tabindex="0" aria-label="Langkah 8: Salam">
+                <img src="https://via.placeholder.com/250x150?text=Salam" alt="Gambar Salam" loading="lazy" />
+                <h3>8. Salam</h3>
+                <p>Putar kepala ke kanan dan kiri sambil mengucapkan "Assalamu'alaikum warahmatullahi wabarakatuh".</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tips" class="section" tabindex="0">
+        <h2>Tips untuk Sholat Khusyuk</h2>
+        <ul class="tips" role="list">
+            <li><strong>Fokus pada Makna:</strong> Pahami arti setiap bacaan dan doa, jangan hanya hafalan.</li>
+            <li><strong>Lingkungan Tenang:</strong> Sholat di tempat sepi, matikan ponsel, dan hindari gangguan.</li>
+            <li><strong>Hati Hadir:</strong> Bayangkan Allah SWT melihat Anda; hindari pikiran duniawi.</li>
+            <li><strong>Persiapan Fisik:</strong> Bersihkan badan, pakai pakaian sopan, dan pastikan waktu sholat tepat.</li>
+            <li><strong>Praktik Rutin:</strong> Sholat tepat waktu setiap hari untuk membangun kebiasaan khusyuk.</li>
+            <li><strong>Doa Tambahan:</strong> Tambahkan doa pribadi setelah sholat untuk memperdalam hubungan dengan Allah.</li>
+        </ul>
+    </section>
+
+    <section id="closing" class="section" tabindex="0">
+        <h2>Penutup</h2>
+        <div class="prayer" role="contentinfo">
+            <p>"Ya Allah, jadikanlah sholat kami cahaya di wajah kami, cahaya di kubur kami, dan cahaya di hari kiamat."</p>
+            <p>Semoga brosur ini membantu Anda melaksanakan sholat dengan lebih khusyuk. Ingatlah, khusyuk adalah kunci untuk mendapatkan pahala maksimal. Mari tingkatkan ibadah kita! 🌙</p>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>&copy; 2025 Brosur Sholat Khusyuk. Dibuat untuk edukasi islami. Semua hak dilindungi.</p>
+</footer>
+
+<script>
+    // Animasi fade-in saat scroll dengan Intersection Observer
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, {threshold: 0.2});
+    sections.forEach(section => observer.observe(section));
+</script>
+</body>
+</html>
